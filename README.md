@@ -22,7 +22,7 @@ An extended record for 01-01-1996 to 24-10-2026 (same product, same box and grid
 
 Marine heatwave detection follows the Hobday et al. (2016) definition: an event is a period of at least 5 consecutive days where SST exceeds the 90th percentile threshold for that calendar day, calculated from a climatological baseline.
 
-Note on scope: the standard definition uses a 30-year baseline. This project uses 2016–2026 (10-11 years depending on calendar day) to keep the dataset manageable for a portfolio project. This is a documented simplification, not an attempt to match published climatological studies.
+Note on scope: the standard definition uses a 30-year baseline. This project uses 2016–2026 (10-11 years depending on calendar day) to keep the dataset manageable for a portfolio project. This is a documented simplification, not an attempt to match published climatological studies. Beyond the baseline length, this implementation is simpler than the reference procedure of Hobday et al. (2016): the 90th percentile threshold is computed per calendar day pooling all grid cells (not per pixel), without the 11-day window and the 31-day smoothing, and events separated by short gaps are not merged. The core definition, at least 5 consecutive days above the 90th percentile, is the same.
 
 Before re-running with a 30-year baseline, I predicted that the lower threshold would produce more events than 253,145 and a median duration above 8 days. To be compared with the results.
 
