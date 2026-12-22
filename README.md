@@ -1,8 +1,8 @@
 # Marine Heatwave Detection: The Mediterranean Sea
 
-**Status: complete for the 10-11 year baseline. Extension to a 30-year baseline in progress.** Data acquisition, NetCDF-to-Parquet conversion, exploratory SQL analysis, marine heatwave event detection, and animated visualization all complete. 253,145 events detected across the NW Mediterranean (2016-2026) using the Hobday et al. methodology implemented from scratch in SQL, visualized with an interactive Plotly animation (10-day resolution, 2016-2026).
+**Status: complete for the 10-11 year baseline. Detection with the 30-year baseline done (notebooks 05 to 07).** Data acquisition, NetCDF-to-Parquet conversion, exploratory SQL analysis, marine heatwave event detection, and animated visualization all complete. 253,145 events detected across the NW Mediterranean (2016-2026) using the Hobday et al. methodology implemented from scratch in SQL, visualized with an interactive Plotly animation (10-day resolution, 2016-2026).
 
-An extended 1996-2026 record has been downloaded and checked (`05_baseline_30y_data_check.ipynb`), although the detection has not yet been re-run on it.
+An extended 1996-2026 record has been downloaded and checked (`05_baseline_30y_data_check.ipynb`), converted to yearly Parquet files (`06_netcdf_to_parquet_30y.ipynb`), and the detection has been run with the 30-year baseline (`07_mhw_detection_30y_baseline.ipynb`). The 10-11 year analysis (`03_mhw_detection.ipynb` and `04_visualization.ipynb`) is kept unchanged as a separate run.
 
 ## Overview
 
@@ -22,9 +22,11 @@ An extended record for 01-01-1996 to 24-10-2026 (same product, same box and grid
 
 Marine heatwave detection follows the Hobday et al. (2016) definition: an event is a period of at least 5 consecutive days where SST exceeds the 90th percentile threshold for that calendar day, calculated from a climatological baseline.
 
-Note on scope: the standard definition uses a 30-year baseline. This project uses 2016–2026 (10-11 years depending on calendar day) to keep the dataset manageable for a portfolio project. This is a documented simplification, not an attempt to match published climatological studies. Beyond the baseline length, this implementation is simpler than the reference procedure of Hobday et al. (2016): the 90th percentile threshold is computed per calendar day pooling all grid cells (not per pixel), without the 11-day window and the 31-day smoothing, and events separated by short gaps are not merged. The core definition, at least 5 consecutive days above the 90th percentile, is the same.
+Note on scope: the standard definition uses a 30-year baseline. The first run of this project (notebooks 03 and 04) uses 2016–2026 (10-11 years depending on calendar day) to keep the dataset manageable for a portfolio project. A second run (notebook 07) uses a 30-year baseline (01-01-1996 to 31-12-2025) on the same observations. The 10-11 year baseline is a documented simplification, not an attempt to match published climatological studies. Beyond the baseline length, this implementation is simpler than the reference procedure of Hobday et al. (2016): the 90th percentile threshold is computed per calendar day pooling all grid cells (not per pixel), without the 11-day window and the 31-day smoothing, and events separated by short gaps are not merged. The core definition, at least 5 consecutive days above the 90th percentile, is the same.
 
-Before re-running with a 30-year baseline, I predicted that the lower threshold would produce more events than 253,145 and a median duration above 8 days. To be compared with the results.
+The single threshold for the whole basin also has a geographic effect. In the 30-year run, events per sea cell decrease from 69.6 in the southernmost latitude band (40-41) to 21.1 in the 43-44 band, and mean duration from 16.1 to 11.1 days, so southern cells exceed the threshold more often. The 44-45 band rises again to 31.7 events per cell, which is not explained here. Event counts therefore reflect geography as well as anomalies, and should not be read as the frequency of marine heatwaves. Comparisons between the 10-11 year and the 30-year baseline remain like for like, because the method is the same.
+
+Before re-running with a 30-year baseline, I predicted that the lower threshold would produce more events than 253,145 and a median duration above 8 days. Result: 441,423 events (253,145 with the 10-11 year baseline), median duration 9 days (8), mean 13.80 days (12.35), maximum 222 days (161). The prediction held. Events are counted per cell. The mean of the daily 90th percentile thresholds is lower with the 30-year baseline in every month, from 0.13 °C lower in December to 0.64 °C lower in July.
 
 ## Key findings
 
@@ -46,7 +48,7 @@ Interactive animated map of SST and detected heatwave events across the full stu
 
 ## Future work
 
-**30-year baseline**: compute the detection thresholds on 30 complete years (01-01-1996 to 31-12-2025) and compare the results with the 10-11 year baseline (253,145 events, median duration 8 days), which stays as a standalone analysis. For updates with new data, the baseline moves forward by one year each January (1996-2025 for 2026, 1997-2026 for 2027), using complete years only so that every calendar day has the same number of samples. A moving baseline absorbs the long-term warming trend: it flags events that are anomalous or extreme relative to the recent climate, but cannot be used to measure the warming itself. Its results are not directly comparable with fixed-baseline studies such as Hobday et al. (2016). The product is available from 01-01-1982, so a fixed baseline remains possible for comparison.
+**30-year baseline**: the fixed baseline on 30 complete years (01-01-1996 to 31-12-2025) is done (`07_mhw_detection_30y_baseline.ipynb`), and the 10-11 year baseline stays as a standalone analysis. For future updates with new data, a moving baseline would use the 30 complete years before each year, shifting forward every January (1996-2025 for 2026, 1997-2026 for 2027), using complete years only so that every calendar day has the same number of samples, except 29 February, which has 7 or 8. A moving baseline absorbs the long-term warming trend: it flags events that are anomalous or extreme relative to the recent climate, but cannot be used to measure the warming itself. Its results are not directly comparable with fixed-baseline studies such as Hobday et al. (2016). The product is available from 01-01-1982, so a fixed baseline remains possible for comparison.
 
 **Cross-check in Python**: re-run the detection with a published Python implementation of the Hobday et al. (2016) definition on the same data and baseline, and compare the number of events and their durations with the SQL results.
 
@@ -69,4 +71,6 @@ notebooks/
   03_mhw_detection.ipynb
   04_visualization.ipynb
   05_baseline_30y_data_check.ipynb
+  06_netcdf_to_parquet_30y.ipynb
+  07_mhw_detection_30y_baseline.ipynb
 ```
