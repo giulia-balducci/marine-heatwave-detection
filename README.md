@@ -24,6 +24,8 @@ Marine heatwave detection follows the Hobday et al. (2016) definition: an event 
 
 Note on scope: the standard definition uses a 30-year baseline. This project uses 2016–2026 (10-11 years depending on calendar day) to keep the dataset manageable for a portfolio project. This is a documented simplification, not an attempt to match published climatological studies. Beyond the baseline length, this implementation is simpler than the reference procedure of Hobday et al. (2016): the 90th percentile threshold is computed per calendar day pooling all grid cells (not per pixel), without the 11-day window and the 31-day smoothing, and events separated by short gaps are not merged. The core definition, at least 5 consecutive days above the 90th percentile, is the same.
 
+The single threshold for the whole basin also has a geographic effect. In the 30-year run, events per sea cell decrease from 69.6 in the southernmost latitude band (40-41) to 21.1 in the 43-44 band, and mean duration from 16.1 to 11.1 days, so southern cells exceed the threshold more often. The 44-45 band rises again to 31.7 events per cell, which is not explained here. Event counts therefore reflect geography as well as anomalies, and should not be read as the frequency of marine heatwaves. Comparisons between the 10-11 year and the 30-year baseline remain like for like, because the method is the same.
+
 Before re-running with a 30-year baseline, I predicted that the lower threshold would produce more events than 253,145 and a median duration above 8 days. To be compared with the results.
 
 ## Key findings
