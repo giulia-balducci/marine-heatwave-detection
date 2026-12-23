@@ -2,7 +2,7 @@
 
 **Status: complete for the 10-11 year baseline. Detection with the 30-year baseline done (notebooks 05 to 07).** Data acquisition, NetCDF-to-Parquet conversion, exploratory SQL analysis, marine heatwave event detection, and animated visualization all complete. 253,145 events detected across the NW Mediterranean (2016-2026) using the Hobday et al. methodology implemented from scratch in SQL, visualized with an interactive Plotly animation (10-day resolution, 2016-2026).
 
-An extended 1996-2026 record has been downloaded and checked (`05_baseline_30y_data_check.ipynb`), converted to yearly Parquet files (`06_netcdf_to_parquet_30y.ipynb`), and the detection has been run with the 30-year baseline (`07_mhw_detection_30y_baseline.ipynb`). The 10-11 year analysis (`03_mhw_detection.ipynb` and `04_visualization.ipynb`) is kept unchanged as a separate run.
+An extended 1996-2026 record has been downloaded and checked (`05_baseline_30y_data_check.ipynb`), converted to yearly Parquet files (`06_netcdf_to_parquet_30y.ipynb`), and the detection has been run with the 30-year baseline (`07_mhw_detection_30y_baseline.ipynb`). The 10-11 year analysis (`03_mhw_detection.ipynb` and `04_visualization.ipynb`) is kept unchanged as a separate run. The 30-year results are plotted in `08_visualization_30y.ipynb`.
 
 ## Overview
 
@@ -42,6 +42,16 @@ The Hobday et al. (2016) methodology, implemented from scratch in SQL, detected 
 
 Marine heatwaves are not exclusively a summer phenomenon. Both investigated events occurred outside summer: the 2016 case (46 days, January-February) and the longest overall (161 days, October 2024-March 2025). Both were individually verified against raw SST data and confirmed as genuine sustained anomalies, not artifacts of the detection logic, comparable in kind to real documented events like the 2014-2016 Northeast Pacific "Blob," which also spanned multiple seasons. This pattern is consistent with recent Mediterranean-wide monitoring: Greenpeace's 2025 "Mare Caldo" report (with DISTAV, University of Genoa) documented widespread marine heatwaves across Italian coastal waters starting as early as late winter or spring, not confined to summer months.
 
+### Results with the 30-year baseline
+
+![Map of marine heatwave events per cell, 30-year baseline](outputs/events_per_cell_30y.png)
+
+Events per cell, 01-01-2016 to 21-06-2026, with the 30-year baseline. Counts are highest in the south and south-east of the box and lowest in the north-western basin.
+
+![Monthly difference between the 10-11 year and the 30-year thresholds](outputs/threshold_difference_by_month.png)
+
+Mean difference between the 10-11 year and the 30-year daily 90th percentile thresholds, by month: from 0.13 °C in December to 0.64 °C in July.
+
 ## Visualization
 
 Interactive animated map of SST and detected heatwave events across the full study period, available as a standalone HTML file: [`outputs/marine_heatwave_animation.html`](outputs/marine_heatwave_animation.html) (10-day resolution, 383 frames). GitHub's file preview cannot render files this large inline: click through, then use "Download raw file" and open it locally in your browser for the full interactive experience.
@@ -63,7 +73,7 @@ Python for ETL (copernicusmarine CLI, xarray, NetCDF to Parquet conversion), SQL
 ```
 data/raw/          raw NetCDF (not versioned)
 data/processed/     Parquet files (not versioned)
-outputs/            exported HTML visualization
+outputs/            exported HTML visualization and PNG figures
 notebooks/
   00_data_acquisition.ipynb
   01_netcdf_to_duckdb.ipynb
@@ -73,4 +83,5 @@ notebooks/
   05_baseline_30y_data_check.ipynb
   06_netcdf_to_parquet_30y.ipynb
   07_mhw_detection_30y_baseline.ipynb
+  08_visualization_30y.ipynb
 ```
